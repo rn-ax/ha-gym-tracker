@@ -77,11 +77,9 @@ class GymTrackerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def device_info(self) -> DeviceInfo:
         """Shared device every entity attaches to, so they group on one page.
 
-        `entity_id` is pinned explicitly on each entity (see sensor.py),
-        and every dashboard card overrides its own display name, so
-        grouping under a device doesn't touch either of those -- the only
-        visible effect is the "Gym Tracker" name prefix in places with no
-        override, like Developer Tools' entity list.
+        HA shows each entity as this device name plus the entity's own name
+        ("Gym Tracker Sessions total"). `entity_id` is pinned explicitly on
+        each entity (see sensor.py), so it is independent of both.
         """
         return DeviceInfo(
             identifiers={(DOMAIN, self.entry.entry_id)},

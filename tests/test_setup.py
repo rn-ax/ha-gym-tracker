@@ -116,14 +116,13 @@ async def test_setup_creates_legacy_entity_ids_with_real_values(
         "sessions": current_week_sessions,
     }
 
-    # HA builds the friendly_name of every entity on a device as device name
-    # plus entity name, whatever `_attr_has_entity_name` says. The legacy
-    # entity_ids above are pinned separately and carry no prefix.
-    assert total.attributes["friendly_name"] == "Gym Tracker Gym sessions total"
-    assert this_year.attributes["friendly_name"] == "Gym Tracker Gym sessions this year"
-    assert streak.attributes["friendly_name"] == "Gym Tracker Gym session streak"
-    assert cost.attributes["friendly_name"] == "Gym Tracker Gym cost per session"
-    assert ongoing.attributes["friendly_name"] == "Gym Tracker Gym session ongoing"
+    # The friendly_name is the device name plus the entity's own name, while
+    # the legacy entity_ids above are pinned separately.
+    assert total.attributes["friendly_name"] == "Gym Tracker Sessions total"
+    assert this_year.attributes["friendly_name"] == "Gym Tracker Sessions this year"
+    assert streak.attributes["friendly_name"] == "Gym Tracker Session streak"
+    assert cost.attributes["friendly_name"] == "Gym Tracker Cost per session"
+    assert ongoing.attributes["friendly_name"] == "Gym Tracker Session ongoing"
 
     # Every entity groups onto one "Gym Tracker" device, so it gets a real
     # device page (entity list, logbook) in Settings -> Devices & Services.

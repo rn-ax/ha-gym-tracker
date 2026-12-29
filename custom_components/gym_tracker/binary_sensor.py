@@ -33,8 +33,8 @@ class GymSessionOngoingBinarySensor(
     """
 
     entity_id = "binary_sensor.gym_session_ongoing"
-    _attr_has_entity_name = False
-    _attr_name = "Gym session ongoing"
+    _attr_has_entity_name = True
+    _attr_name = "Session ongoing"
     _attr_device_class = BinarySensorDeviceClass.RUNNING
 
     def __init__(self, coordinator: GymTrackerCoordinator, entry_id: str) -> None:

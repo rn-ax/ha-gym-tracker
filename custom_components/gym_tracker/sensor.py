@@ -36,6 +36,8 @@ async def async_setup_entry(
 class _GymSensorBase(CoordinatorEntity[GymTrackerCoordinator], SensorEntity):
     """Shared base for every sensor this integration creates."""
 
+    _attr_has_entity_name = True
+
     def __init__(self, coordinator: GymTrackerCoordinator, entry_id: str) -> None:
         super().__init__(coordinator)
         self._entry_id = entry_id
@@ -43,17 +45,12 @@ class _GymSensorBase(CoordinatorEntity[GymTrackerCoordinator], SensorEntity):
 
 
 class GymSessionsTotalSensor(_GymSensorBase):
-    # Matches the legacy AppDaemon entity_id (sensor.gym_sessions_total) so
-    # existing dashboards keep working across the migration. Setting
-    # entity_id directly (rather than relying on name-slug derivation) is
-    # what actually pins this -- HA's suggested_object_id derivation
-    # prefixes the device name onto a has_entity_name=False entity's name
-    # for new entities, so relying on the name alone produced
-    # sensor.gym_tracker_gym_sessions_total instead (caught by
-    # tests/test_setup.py).
+    # Matches the legacy AppDaemon entity_id so existing dashboards keep
+    # working across the migration. Every entity here sets entity_id directly
+    # because HA otherwise derives it from the device and entity names
+    # (sensor.gym_tracker_sessions_total).
     entity_id = "sensor.gym_sessions_total"
-    _attr_has_entity_name = False
-    _attr_name = "Gym sessions total"
+    _attr_name = "Sessions total"
     _attr_icon = "mdi:dumbbell"
     _attr_native_unit_of_measurement = "sessions"
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -72,8 +69,7 @@ class GymSessionsThisYearSensor(_GymSensorBase):
     # exposed a year-scoped count, only the all-time total, which is what
     # led to dashboards mislabeling that all-time total as "this year".
     entity_id = "sensor.gym_sessions_this_year"
-    _attr_has_entity_name = False
-    _attr_name = "Gym sessions this year"
+    _attr_name = "Sessions this year"
     _attr_icon = "mdi:dumbbell"
     _attr_native_unit_of_measurement = "sessions"
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -89,8 +85,7 @@ class GymSessionsThisYearSensor(_GymSensorBase):
 
 class GymSessionStreakSensor(_GymSensorBase):
     entity_id = "sensor.gym_session_streak"
-    _attr_has_entity_name = False
-    _attr_name = "Gym session streak"
+    _attr_name = "Session streak"
     _attr_icon = "mdi:fire"
     _attr_native_unit_of_measurement = "days"
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -115,8 +110,7 @@ class GymYearlyStatsSensor(_GymSensorBase):
     """
 
     entity_id = "sensor.gym_yearly_stats"
-    _attr_has_entity_name = False
-    _attr_name = "Gym yearly stats"
+    _attr_name = "Yearly stats"
     _attr_icon = "mdi:table"
     _attr_native_unit_of_measurement = "years"
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -148,8 +142,7 @@ class GymWeeklySessionsSensor(_GymSensorBase):
     """
 
     entity_id = "sensor.gym_weekly_sessions"
-    _attr_has_entity_name = False
-    _attr_name = "Gym weekly sessions"
+    _attr_name = "Weekly sessions"
     _attr_icon = "mdi:chart-bar"
     _attr_native_unit_of_measurement = "sessions"
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -171,8 +164,7 @@ class GymWeeklySessionsSensor(_GymSensorBase):
 
 class GymCostPerSessionSensor(_GymSensorBase):
     entity_id = "sensor.gym_cost_per_session"
-    _attr_has_entity_name = False
-    _attr_name = "Gym cost per session"
+    _attr_name = "Cost per session"
     _attr_icon = "mdi:currency-eur"
     _attr_device_class = SensorDeviceClass.MONETARY
     _attr_native_unit_of_measurement = "EUR"
