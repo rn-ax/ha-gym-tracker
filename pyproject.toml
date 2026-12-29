@@ -1,3 +1,8 @@
+[project]
+name = "ha-gym-tracker"
+version = "0.1.0"
+requires-python = ">=3.14.2"
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 asyncio_mode = "auto"

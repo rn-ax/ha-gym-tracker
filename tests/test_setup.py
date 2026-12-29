@@ -116,20 +116,20 @@ async def test_setup_creates_legacy_entity_ids_with_real_values(
         "sessions": current_week_sessions,
     }
 
-    # `_attr_has_entity_name = False` means each entity's own `_attr_name`
-    # is used as the friendly_name verbatim -- HA does not prepend the
-    # device name in that case, so grouping under a device (below) doesn't
-    # change these legacy-matching names.
-    assert total.attributes["friendly_name"] == "Gym sessions total"
-    assert this_year.attributes["friendly_name"] == "Gym sessions this year"
-    assert streak.attributes["friendly_name"] == "Gym session streak"
-    assert cost.attributes["friendly_name"] == "Gym cost per session"
-    assert ongoing.attributes["friendly_name"] == "Gym session ongoing"
+    # The friendly_name is the device name plus the entity's own name, while
+    # the legacy entity_ids above are pinned separately.
+    assert total.attributes["friendly_name"] == "Gym Tracker Sessions total"
+    assert this_year.attributes["friendly_name"] == "Gym Tracker Sessions this year"
+    assert streak.attributes["friendly_name"] == "Gym Tracker Session streak"
+    assert cost.attributes["friendly_name"] == "Gym Tracker Cost per session"
+    assert ongoing.attributes["friendly_name"] == "Gym Tracker Session ongoing"
 
     # Every entity groups onto one "Gym Tracker" device, so it gets a real
     # device page (entity list, logbook) in Settings -> Devices & Services.
     device_registry = dr.async_get(hass)
-    device = device_registry.async_get_device(identifiers={(DOMAIN, entry.entry_id)})
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, entry.entry_id), entry.entry_id
+    )
     assert device is not None and device.name == "Gym Tracker"
 
     entity_registry = er.async_get(hass)
