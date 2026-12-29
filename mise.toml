@@ -1,7 +1,7 @@
 [tools]
 python = "3.14"
-uv = "0.12.19"
-ruff = "0.16.9"
+uv = "0.14.0"
+ruff = "0.17.8"
 
 [tasks.lint]
 run = "ruff check ."
