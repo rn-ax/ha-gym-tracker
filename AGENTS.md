@@ -34,7 +34,7 @@ This integration's code goes to `/config/custom_components/gym_tracker/` on what
 
 ## Device grouping
 
-Every entity attaches to one shared "Gym Tracker" device (`GymTrackerCoordinator.device_info`, a `DeviceEntryType.SERVICE` device since nothing here corresponds to physical hardware) so they show up together on one device page instead of a flat, ungrouped entity list. This is safe alongside the legacy entity_id/name matching above: `entity_id` is pinned explicitly per entity regardless of device, and `_attr_has_entity_name = False` means HA uses each entity's own `_attr_name` as the friendly_name verbatim rather than prefixing the device name onto it (verified in `tests/test_setup.py`'s device-registry assertions) -- the device name only shows up in places with no per-entity name override, like Developer Tools' entity list.
+Every entity attaches to one shared "Gym Tracker" device (`GymTrackerCoordinator.device_info`, a `DeviceEntryType.SERVICE` device since nothing here corresponds to physical hardware) so they show up together on one device page instead of a flat, ungrouped entity list. This is safe alongside the legacy entity_id/name matching above: `entity_id` is pinned explicitly per entity regardless of device, while the friendly_name is the device name followed by the entity's own `_attr_name` ("Gym Tracker Gym sessions total"). Home Assistant composes it that way for every entity on a device, including those with `_attr_has_entity_name = False` (both verified in `tests/test_setup.py`). The prefix shows wherever a dashboard card has no name of its own.
 
 ## Integration structure
 

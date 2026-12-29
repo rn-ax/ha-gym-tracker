@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>rn-ax/poppycock"]
+  "extends": ["github>rn-ax/poppycock"],
+  "packageRules": [
+    {
+      "description": "Tests run on the Python version Home Assistant ships with, which has prebuilt wheels for its dependencies.",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "<3.15"
+    }
+  ]
 }
