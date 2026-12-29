@@ -5,7 +5,7 @@
     {
       "description": "Tests run on the Python version Home Assistant ships with, which has prebuilt wheels for its dependencies.",
       "matchManagers": ["mise"],
-      "matchPackageNames": ["python"],
+      "matchPackageNames": ["python/cpython"],
       "allowedVersions": "<3.15"
     }
   ]
